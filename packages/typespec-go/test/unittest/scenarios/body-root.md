@@ -210,6 +210,9 @@ func NewBodyRootsClient(subscriptionID string, credential azcore.TokenCredential
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if subscriptionID == "." || subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	cl, err := arm.NewClient(moduleName, moduleVersion, credential, options)
 	if err != nil {
 		return nil, err
@@ -249,13 +252,22 @@ func (client *BodyRootsClient) actionCreateRequest(ctx context.Context, apiVersi
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if bodyRootName == "" {
 		return nil, errors.New("parameter bodyRootName cannot be empty")
+	}
+	if bodyRootName == "." || bodyRootName == ".." {
+		return nil, errors.New("parameter bodyRootName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{bodyRootName}", url.PathEscape(bodyRootName))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -297,13 +309,22 @@ func (client *BodyRootsClient) getCreateRequest(ctx context.Context, apiVersion 
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if bodyRootName == "" {
 		return nil, errors.New("parameter bodyRootName cannot be empty")
+	}
+	if bodyRootName == "." || bodyRootName == ".." {
+		return nil, errors.New("parameter bodyRootName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{bodyRootName}", url.PathEscape(bodyRootName))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -354,13 +375,22 @@ func (client *BodyRootsClient) putCreateRequest(ctx context.Context, apiVersion 
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if bodyRootName == "" {
 		return nil, errors.New("parameter bodyRootName cannot be empty")
+	}
+	if bodyRootName == "." || bodyRootName == ".." {
+		return nil, errors.New("parameter bodyRootName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{bodyRootName}", url.PathEscape(bodyRootName))
 	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))

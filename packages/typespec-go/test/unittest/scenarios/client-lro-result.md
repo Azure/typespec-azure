@@ -189,6 +189,9 @@ func (client *LroClient) createJobCreateRequest(ctx context.Context, id string, 
 	if id == "" {
 		return nil, errors.New("parameter id cannot be empty")
 	}
+	if id == "." || id == ".." {
+		return nil, errors.New("parameter id cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
 	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.endpoint, urlPath))
 	if err != nil {
@@ -227,6 +230,9 @@ func (client *LroClient) getJobCreateRequest(ctx context.Context, id string, _ *
 	urlPath := "/jobs/{id}"
 	if id == "" {
 		return nil, errors.New("parameter id cannot be empty")
+	}
+	if id == "." || id == ".." {
+		return nil, errors.New("parameter id cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.endpoint, urlPath))
@@ -274,6 +280,9 @@ func (client *LroClient) pollJobCreateRequest(ctx context.Context, id string, _ 
 	urlPath := "/jobs/{id}/status"
 	if id == "" {
 		return nil, errors.New("parameter id cannot be empty")
+	}
+	if id == "." || id == ".." {
+		return nil, errors.New("parameter id cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.endpoint, urlPath))

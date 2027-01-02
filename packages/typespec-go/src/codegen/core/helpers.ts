@@ -108,14 +108,15 @@ export function canonicalizeHeaderName(name: string): string {
 }
 
 /**
- * emits code to verify that a path parameter is not empty
+ * emits code to verify that a path parameter is not empty and, for a plain
+ * {name} parameter, that it's not a dot segment
  *
  * @param param the path parameter to check
  * @param paramIn where the path parameter check is being emitted
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
  * @param ctorParamName the name of the constructor's param when paramIn is ctor (defaults to param.name)
- * @returns the code to check the path parameter for emptiness
+ * @returns the code to check the path parameter
  */
 export function emitEmptyPathParamCheck(
   param: go.PathParameter,
@@ -125,8 +126,52 @@ export function emitEmptyPathParamCheck(
   ctorParamName = param.name,
 ): string {
   imports.add("errors");
-  let text = `${indent.get()}if ${paramIn === "ctor" ? ctorParamName : getParamName(param)} == "" {\n`;
+  const value = paramIn === "ctor" ? ctorParamName : getParamName(param);
+  let text = `${indent.get()}if ${value} == "" {\n`;
   text += `${indent.push().get()}return nil, errors.New("parameter ${param.name} cannot be empty")\n`;
+  text += `${indent.pop().get()}}\n`;
+  if (canBeDotSegment(param)) {
+    text += emitDotSegmentPathParamCheck(param, value, imports, indent);
+  }
+  return text;
+}
+
+/**
+ * reports whether runtime.JoinPaths can remove the path parameter's value as a dot segment.
+ * that's the case for an escaped string in a plain {name} expression. styled expressions
+ * such as {/name} keep dot segments, and unescaped values can contain a whole path.
+ *
+ * @param param the path parameter to inspect
+ * @returns true if the generated code must reject "." and ".."
+ */
+export function canBeDotSegment(param: go.PathParameter): boolean {
+  if (param.kind !== "pathScalarParam" || param.pathStyle !== "simple" || !param.isEncoded) {
+    return false;
+  }
+  const type = go.unwrapPtr(param.type);
+  // a client API version is a string in the generated code, whatever its declared type
+  return param.isApiVersion || type.kind === "string" || go.isConstant(type, "string");
+}
+
+/**
+ * emits code to reject "." and "..". url.PathEscape leaves them unchanged,
+ * and path.Join would then send the request to a different resource.
+ *
+ * @param param the path parameter being checked
+ * @param value the Go expression holding the unescaped value
+ * @param imports the import manager currently in scope
+ * @param indent the indentation helper currently in scope
+ * @returns the code to check the value
+ */
+export function emitDotSegmentPathParamCheck(
+  param: go.PathParameter,
+  value: string,
+  imports: ImportManager,
+  indent: Indentation,
+): string {
+  imports.add("errors");
+  let text = `${indent.get()}if ${value} == "." || ${value} == ".." {\n`;
+  text += `${indent.push().get()}return nil, errors.New("parameter ${param.name} cannot be '.' or '..'")\n`;
   text += `${indent.pop().get()}}\n`;
   return text;
 }

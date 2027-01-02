@@ -167,6 +167,9 @@ func NewConfigurationsClient(subscriptionID string, credential azcore.TokenCrede
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if subscriptionID == "." || subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	cl, err := arm.NewClient(moduleName, moduleVersion, credential, options)
 	if err != nil {
 		return nil, err
@@ -203,13 +206,22 @@ func (client *ConfigurationsClient) getContentCreateRequest(ctx context.Context,
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if configurationName == "" {
 		return nil, errors.New("parameter configurationName cannot be empty")
+	}
+	if configurationName == "." || configurationName == ".." {
+		return nil, errors.New("parameter configurationName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{configurationName}", url.PathEscape(configurationName))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -260,13 +272,22 @@ func (client *ConfigurationsClient) getStreamingContentCreateRequest(ctx context
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if configurationName == "" {
 		return nil, errors.New("parameter configurationName cannot be empty")
+	}
+	if configurationName == "." || configurationName == ".." {
+		return nil, errors.New("parameter configurationName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{configurationName}", url.PathEscape(configurationName))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -319,13 +340,22 @@ func (client *ConfigurationsClient) getTextContentCreateRequest(ctx context.Cont
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if configurationName == "" {
 		return nil, errors.New("parameter configurationName cannot be empty")
+	}
+	if configurationName == "." || configurationName == ".." {
+		return nil, errors.New("parameter configurationName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{configurationName}", url.PathEscape(configurationName))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -382,13 +412,22 @@ func (client *ConfigurationsClient) putStreamingContentCreateRequest(ctx context
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if configurationName == "" {
 		return nil, errors.New("parameter configurationName cannot be empty")
+	}
+	if configurationName == "." || configurationName == ".." {
+		return nil, errors.New("parameter configurationName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{configurationName}", url.PathEscape(configurationName))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))

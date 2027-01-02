@@ -211,6 +211,9 @@ func (client *BodyRootMetadataClient) inheritedCreateRequest(ctx context.Context
 	if id == "" {
 		return nil, errors.New("parameter id cannot be empty")
 	}
+	if id == "." || id == ".." {
+		return nil, errors.New("parameter id cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
 	if err != nil {
@@ -283,6 +286,9 @@ func (client *BodyRootMetadataClient) updateCreateRequest(ctx context.Context, i
 	urlPath := "/items/{id}"
 	if id == "" {
 		return nil, errors.New("parameter id cannot be empty")
+	}
+	if id == "." || id == ".." {
+		return nil, errors.New("parameter id cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))

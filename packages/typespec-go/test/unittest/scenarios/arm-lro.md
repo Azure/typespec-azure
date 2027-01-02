@@ -132,6 +132,9 @@ func NewLROClient(subscriptionID string, credential azcore.TokenCredential, opti
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if subscriptionID == "." || subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	cl, err := arm.NewClient(moduleName, moduleVersion, credential, options)
 	if err != nil {
 		return nil, err
@@ -187,13 +190,22 @@ func (client *LROClient) okResponseWithAsyncHeaderCreateRequest(ctx context.Cont
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if lroModelName == "" {
 		return nil, errors.New("parameter lroModelName cannot be empty")
+	}
+	if lroModelName == "." || lroModelName == ".." {
+		return nil, errors.New("parameter lroModelName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{LROModelName}", url.PathEscape(lroModelName))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -252,13 +264,22 @@ func (client *LROClient) scalarResultCreateRequest(ctx context.Context, apiVersi
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
 		return nil, errors.New("parameter resourceGroupName cannot be empty")
 	}
+	if resourceGroupName == "." || resourceGroupName == ".." {
+		return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 	if lroModelName == "" {
 		return nil, errors.New("parameter lroModelName cannot be empty")
+	}
+	if lroModelName == "." || lroModelName == ".." {
+		return nil, errors.New("parameter lroModelName cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{LROModelName}", url.PathEscape(lroModelName))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))

@@ -194,6 +194,10 @@ export function createRequestHandler(
         // path API version params have already been resolved in the constructor
         // and will never be a factory method param so we can just use the value
         paramValue = helpers.getParamName(pp);
+        // the constructor doesn't check a path API version taken from the options
+        if (helpers.canBeDotSegment(pp)) {
+          text += helpers.emitDotSegmentPathParamCheck(pp, paramValue, imports, indent);
+        }
       } else if (pp.style === "required" || pp.location === "client") {
         // NOTE: we include client params here since they behave
         // like required params (i.e. not grouped).
@@ -211,6 +215,10 @@ export function createRequestHandler(
             !pp.omitEmptyStringCheck
           ) {
             text += helpers.emitEmptyPathParamCheck(pp, "method", imports, indent);
+          } else if (pp.type.kind === "ptr" && helpers.canBeDotSegment(pp)) {
+            // an optional client parameter is a pointer and gets no empty check
+            const value = helpers.getParamName(pp);
+            text += helpers.emitDotSegmentPathParamCheck(pp, value, imports, indent);
           }
         }
 
@@ -233,7 +241,12 @@ export function createRequestHandler(
         const defaultValue = scope.declare(naming.uncapitalize(pp.name) + "Default");
         text += `${indent.get()}${defaultValue} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(pp.style), true)}\n`;
         text += emitParamGroupCheck(pp, indent);
-        text += `${indent.push().get()}${defaultValue} = ${helpers.getParamName(pp)}\n`;
+        indent.push();
+        if (helpers.canBeDotSegment(pp)) {
+          const value = helpers.getParamName(pp);
+          text += helpers.emitDotSegmentPathParamCheck(pp, value, imports, indent);
+        }
+        text += `${indent.get()}${defaultValue} = ${helpers.getParamName(pp)}\n`;
         text += `${indent.pop().get()}}\n`;
         // we've created a local var with the underlying type of the
         // optional param, so we must unwrap before assigning the value
@@ -261,7 +274,12 @@ export function createRequestHandler(
               ? `expandPathMatrix(${JSON.stringify(prefix)}, ${escaped})`
               : `${JSON.stringify(prefix)} + ${escaped}`;
         }
-        text += `${indent.push().get()}${paramValue} = ${optionalValue}\n`;
+        indent.push();
+        if (helpers.canBeDotSegment(pp)) {
+          // plain parameters have no style prefix, so this is the unescaped value
+          text += helpers.emitDotSegmentPathParamCheck(pp, optionalValue, imports, indent);
+        }
+        text += `${indent.get()}${paramValue} = ${optionalValue}\n`;
         text += `${indent.pop().get()}}\n`;
 
         // there are two cases for optional path params.
